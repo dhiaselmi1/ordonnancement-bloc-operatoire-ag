@@ -2,34 +2,7 @@
 
 Projet TP — Techniques de Calcul Intelligent (approche Algorithmes Génétiques).
 
-## Structure
 
-```
-projet-emna/
-├── rapport/
-│   ├── rapport_final.docx     # RAPPORT FINAL — page de garde officielle ISI/UTM + corps complet, à envoyer
-│   ├── rapport_final.pdf      # Export PDF du rapport final
-│   ├── generer_rapport_final.py # Script qui (re)génère rapport_final.docx (lit la page de garde dans Downloads)
-│   ├── rapport.docx           # Version générique de secours (page de garde maison, sans le template ISI)
-│   ├── rapport.pdf            # Export PDF de la version générique
-│   ├── generer_rapport.py     # Script qui (re)génère rapport.docx
-│   └── convertir_pdf.py       # Script générique : convertit un .docx en PDF via Word
-├── src/
-│   ├── probleme.py             # Données, décodage de planning, fonction de fitness
-│   ├── algorithme_genetique.py # Algorithme génétique (sélection, OX, mutation, élitisme)
-│   ├── references.py           # Méthodes de référence : gloutonne et aléatoire
-│   ├── visualisation.py        # Génération des figures
-│   └── experiences.py          # Script principal : lance toutes les expériences
-├── web/                     # Interface web Flask (front)
-│   ├── app.py               # Serveur Flask (routes / et /executer), réutilise src/
-│   ├── templates/           # index.html (formulaire), resultats.html, base.html
-│   └── static/              # css/style.css + img/ (figures générées à la volée)
-├── data/
-│   └── interventions.csv   # Jeu de données généré
-└── results/
-    ├── figures/             # Toutes les figures (Gantt, convergence, boxplot, sensibilité)
-    └── logs/                # Tableaux de résultats (CSV)
-```
 
 ## Exécuter le projet
 
@@ -82,14 +55,3 @@ table des matières devra être mise à jour manuellement à l'ouverture.
 Pour reconvertir en PDF (nécessite Microsoft Word installé), voir `convertir_pdf.py`
 (adapter le nom de fichier source vers `rapport_final.docx`).
 
-## À faire avant l'envoi
-
-- [x] Page de garde officielle ISI/UTM (logos, intitulés) appliquée, avec le nom
-      **Mohamed Dhia Selmi** et le sujet du projet.
-- [ ] La ligne classe/groupe a été retirée de la page de garde (inconnue) —
-      ajoutez-la à la main sous le nom si votre enseignant l'exige.
-- [ ] Renseigner votre ligne dans le fichier Excel commun à la classe
-      (noms, sujet, approche AG/LF) — ce fichier est partagé par
-      l'enseignant ou le groupe-classe, je ne peux pas le remplir à votre place.
-- [ ] Envoyer à l'enseignant : `rapport_final.docx` (ou `.pdf`) + les dossiers
-      `src/` et `web/` (code source complet, y compris l'interface web).
