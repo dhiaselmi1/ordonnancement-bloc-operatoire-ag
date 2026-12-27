@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+{% block contenu %}
+<section class="intro">
+  <h1>Résultats de l'optimisation</h1>
+  <p>
+    Jeu de données : {{ r.n_interventions }} interventions,
+    {{ r.n_salles }} salles, {{ r.n_chirurgiens }} chirurgiens.
+    Algorithme génétique exécuté en {{ "%.2f"|format(r.duree_calcul) }} s
+    (population {{ params.taille_pop }}, {{ params.n_generations }} générations,
+    mutation {{ params.taux_mutation }}).
+  </p>
+</section>
+
+<section class="grille-stats">
+  <div class="carte stat">
+    <div class="stat-label">Fitness — algorithme génétique</div>
+    <div class="stat-valeur accent">{{ "%.1f"|format(r.ga.fitness) }}</div>
+  </div>
+  <div class="carte stat">
+    <div class="stat-label">Fitness — règle gloutonne</div>
+    <div class="stat-valeur">{{ "%.1f"|format(r.glouton.fitness) }}</div>
+  </div>
+  <div class="carte stat">
+    <div class="stat-label">Fitness — recherche aléatoire</div>
+    <div class="stat-valeur">{{ "%.1f"|format(r.fitness_alea) }}</div>
+  </div>
+  <div class="carte stat">
+    <div class="stat-label">Gain AG vs gloutonne</div>
+    <div class="stat-valeur positif">+{{ "%.1f"|format(r.gain_glouton) }}%</div>
+  </div>
+  <div class="carte stat">
+    <div class="stat-label">Gain AG vs aléatoire</div>
+    <div class="stat-valeur positif">+{{ "%.1f"|format(r.gain_alea) }}%</div>
+  </div>
+</section>
+
+<section class="carte">
+  <h2>Tableau comparatif détaillé</h2>
+  <table class="tableau-resultats">
+    <thead>
+      <tr>
+        <th>Méthode</th>
+        <th>Fitness</th>
+        <th>Makespan (min)</th>
+        <th>Dépassement (min)</th>
+        <th>Attente pondérée</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Règle gloutonne</td>
+        <td>{{ "%.0f"|format(r.glouton.fitness) }}</td>
+        <td>{{ "%.0f"|format(r.glouton.makespan) }}</td>
+        <td>{{ "%.0f"|format(r.glouton.depassement) }}</td>
+        <td>{{ "%.0f"|format(r.glouton.attente_ponderee) }}</td>
+      </tr>
+      <tr>
+        <td>Recherche aléatoire</td>
+        <td>{{ "%.0f"|format(r.fitness_alea) }}</td>
+        <td>—</td>
+        <td>—</td>
+        <td>—</td>
+      </tr>
+      <tr class="ligne-accent">
+        <td>Algorithme génétique</td>
+        <td>{{ "%.0f"|format(r.ga.fitness) }}</td>
+        <td>{{ "%.0f"|format(r.ga.makespan) }}</td>
+        <td>{{ "%.0f"|format(r.ga.depassement) }}</td>
+        <td>{{ "%.0f"|format(r.ga.attente_ponderee) }}</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="carte">
+  <h2>Diagramme de Gantt — avant / après optimisation</h2>
+  <img class="figure" src="{{ url_for('static', filename='img/' + r.gantt) }}" alt="Gantt avant/apres">
+</section>
+
+<section class="carte">
+  <h2>Convergence de l'algorithme génétique</h2>
+  <img class="figure" src="{{ url_for('static', filename='img/' + r.convergence) }}" alt="Convergence">
+</section>
+
+<section class="carte">
+  <h2>Occupation des ressources (après optimisation)</h2>
+  <p class="texte-secondaire">
+    Temps occupé par salle et par chirurgien, comparé à la durée d'ouverture
+    d'une salle (ligne pointillée). Une barre en rouge dépasse l'horaire
+    d'ouverture.
+  </p>
+  <img class="figure" src="{{ url_for('static', filename='img/' + r.occupation) }}" alt="Occupation des ressources">
+</section>
+
+<section class="carte">
+  <h2>Planning détaillé — algorithme génétique</h2>
+  <div class="tableau-planning-conteneur">
+  <table class="tableau-resultats tableau-planning">
+    <thead>
+      <tr>
+        <th>Salle</th>
+        <th>Intervention</th>
+        <th>Chirurgien</th>
+        <th>Priorité</th>
+        <th>Début</th>
+        <th>Fin</th>
+        <th>Attente (min)</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for ligne in r.planning_detail %}
+      <tr>
+        <td>{{ ligne.salle }}</td>
+        <td>{{ ligne.intervention }}</td>
+        <td>{{ ligne.chirurgien }}</td>
+        <td><span class="etiquette-priorite etiquette-{{ ligne.priorite|lower }}">{{ ligne.priorite }}</span></td>
+        <td>{{ ligne.debut }}</td>
+        <td>{{ ligne.fin }}</td>
+        <td>{{ ligne.attente }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+
+{% if r.robustesse %}
+<section class="carte">
+  <h2>Analyse de robustesse ({{ r.robustesse.n }} exécutions indépendantes)</h2>
+  <table class="tableau-resultats">
+    <thead>
+      <tr>
+        <th>Méthode</th>
+        <th>Moyenne</th>
+        <th>Écart-type</th>
+        <th>Minimum</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="ligne-accent">
+        <td>Algorithme génétique</td>
+        <td>{{ "%.1f"|format(r.robustesse.ga_moyenne) }}</td>
+        <td>{{ "%.1f"|format(r.robustesse.ga_ecart_type) }}</td>
+        <td>{{ "%.1f"|format(r.robustesse.ga_min) }}</td>
+      </tr>
+      <tr>
+        <td>Recherche aléatoire</td>
+        <td>{{ "%.1f"|format(r.robustesse.alea_moyenne) }}</td>
+        <td>{{ "%.1f"|format(r.robustesse.alea_ecart_type) }}</td>
+        <td>{{ "%.1f"|format(r.robustesse.alea_min) }}</td>
+      </tr>
+    </tbody>
+  </table>
+  <img class="figure" src="{{ url_for('static', filename='img/' + r.robustesse.boxplot) }}" alt="Boxplot de robustesse">
+</section>
+{% endif %}
+
+<a href="{{ url_for('accueil') }}" class="lien-retour">&larr; Nouvelle simulation</a>
+{% endblock %}

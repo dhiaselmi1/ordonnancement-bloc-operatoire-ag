@@ -1,0 +1,4 @@
+Methode,fitness,makespan,depassement,attente_ponderee
+Regle gloutonne,17411.0,867.0,1310.0,9994.0
+Recherche aleatoire (meilleure),11824.0,,,
+Algorithme genetique,10432.0,665.0,711.0,6212.0

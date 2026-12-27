@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block contenu %}
+<section class="intro">
+  <h1>Planifier le bloc opératoire avec un algorithme génétique</h1>
+  <p>
+    Configurez le jeu de données (interventions, salles, chirurgiens) et les
+    hyperparamètres de l'algorithme génétique, puis lancez l'optimisation pour
+    comparer le résultat à la règle gloutonne et à une recherche aléatoire à
+    budget de calcul égal.
+  </p>
+</section>
+
+<form method="post" action="{{ url_for('executer') }}" class="carte formulaire">
+  <div class="grille-formulaire">
+    <fieldset>
+      <legend>Jeu de données</legend>
+
+      <label for="n_interventions">Nombre d'interventions</label>
+      <input type="number" id="n_interventions" name="n_interventions" min="4" max="200" value="{{ params.n_interventions }}">
+
+      <label for="n_salles">Nombre de salles</label>
+      <input type="number" id="n_salles" name="n_salles" min="1" max="20" value="{{ params.n_salles }}">
+
+      <label for="n_chirurgiens">Nombre de chirurgiens</label>
+      <input type="number" id="n_chirurgiens" name="n_chirurgiens" min="1" max="30" value="{{ params.n_chirurgiens }}">
+
+      <label for="duree_salle">Durée d'ouverture d'une salle (min)</label>
+      <input type="number" id="duree_salle" name="duree_salle" min="60" max="1440" value="{{ params.duree_salle }}">
+
+      <label for="graine_donnees">Graine aléatoire (données)</label>
+      <input type="number" id="graine_donnees" name="graine_donnees" value="{{ params.graine_donnees }}">
+    </fieldset>
+
+    <fieldset>
+      <legend>Algorithme génétique</legend>
+
+      <label for="taille_pop">Taille de la population</label>
+      <input type="number" id="taille_pop" name="taille_pop" min="10" max="2000" value="{{ params.taille_pop }}">
+
+      <label for="n_generations">Nombre de générations</label>
+      <input type="number" id="n_generations" name="n_generations" min="5" max="2000" value="{{ params.n_generations }}">
+
+      <label for="taux_mutation">Taux de mutation</label>
+      <input type="number" id="taux_mutation" name="taux_mutation" min="0" max="1" step="0.01" value="{{ params.taux_mutation }}">
+
+      <label for="taille_tournoi">Taille du tournoi</label>
+      <input type="number" id="taille_tournoi" name="taille_tournoi" min="2" max="50" value="{{ params.taille_tournoi }}">
+
+      <label for="elitisme">Élitisme (nb. d'individus conservés)</label>
+      <input type="number" id="elitisme" name="elitisme" min="0" max="100" value="{{ params.elitisme }}">
+
+      <label for="graine_ga">Graine aléatoire (AG)</label>
+      <input type="number" id="graine_ga" name="graine_ga" value="{{ params.graine_ga }}">
+    </fieldset>
+
+    <fieldset class="pleine-largeur">
+      <legend>Analyse de robustesse (optionnel)</legend>
+      <label for="n_repetitions">Nombre d'exécutions indépendantes</label>
+      <input type="number" id="n_repetitions" name="n_repetitions" min="1" max="50" value="{{ params.n_repetitions }}">
+      <p class="aide">
+        Laisser à 1 pour une exécution unique (rapide). Au-delà, l'AG et la
+        recherche aléatoire sont relancés avec des graines différentes pour
+        calculer une moyenne, un écart-type et un boxplot — le temps de calcul
+        augmente proportionnellement (ex. 10 exécutions ≈ 10× plus long).
+      </p>
+    </fieldset>
+  </div>
+
+  <button type="submit" class="bouton-principal">Lancer l'optimisation</button>
+</form>
+{% endblock %}
