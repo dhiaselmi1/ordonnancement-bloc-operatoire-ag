@@ -262,6 +262,16 @@ set_run_text(paras[7].runs[0], "3IDL")
 set_run_text(paras[8].runs[0], "Année Universitaire 2026/2027")
 paras[8].paragraph_format.space_before = Pt(50)
 
+p_github_garde = doc.add_paragraph()
+p_github_garde.alignment = WD_ALIGN_PARAGRAPH.CENTER
+p_github_garde.paragraph_format.space_before = Pt(24)
+r_label_garde = p_github_garde.add_run("Code source : ")
+r_label_garde.font.name = FONT
+r_label_garde.font.size = Pt(10)
+r_label_garde.font.color.rgb = GRIS
+add_hyperlink(p_github_garde, "https://github.com/dhiaselmi1/ordonnancement-bloc-operatoire-ag",
+              "github.com/dhiaselmi1/ordonnancement-bloc-operatoire-ag")
+
 page_break()
 
 # =====================================================================
