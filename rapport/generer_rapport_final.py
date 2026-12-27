@@ -179,6 +179,40 @@ def page_break():
     doc.add_page_break()
 
 
+def add_hyperlink(paragraph, url, text):
+    part = paragraph.part
+    r_id = part.relate_to(
+        url, "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        is_external=True,
+    )
+    hyperlink = OxmlElement("w:hyperlink")
+    hyperlink.set(qn("r:id"), r_id)
+
+    new_run = OxmlElement("w:r")
+    rpr = OxmlElement("w:rPr")
+
+    rfonts = OxmlElement("w:rFonts")
+    rfonts.set(qn("w:ascii"), FONT)
+    rfonts.set(qn("w:hAnsi"), FONT)
+    rpr.append(rfonts)
+
+    color = OxmlElement("w:color")
+    color.set(qn("w:val"), "1F4E79")
+    rpr.append(color)
+
+    underline = OxmlElement("w:u")
+    underline.set(qn("w:val"), "single")
+    rpr.append(underline)
+
+    new_run.append(rpr)
+    t = OxmlElement("w:t")
+    t.text = text
+    new_run.append(t)
+    hyperlink.append(new_run)
+    paragraph._p.append(hyperlink)
+    return hyperlink
+
+
 def toc_field():
     p = doc.add_paragraph()
     run = p.add_run()
@@ -431,6 +465,16 @@ para(
     "d'AG externe (implémentation « from scratch » à but pédagogique), en "
     "s'appuyant uniquement sur numpy, pandas et matplotlib."
 )
+
+p_repo = doc.add_paragraph()
+p_repo.paragraph_format.space_after = Pt(10)
+r_repo = p_repo.add_run("Dépôt du code source (GitHub, public) : ")
+r_repo.bold = True
+r_repo.font.name = FONT
+r_repo.font.size = Pt(11)
+add_hyperlink(p_repo, "https://github.com/dhiaselmi1/ordonnancement-bloc-operatoire-ag",
+              "github.com/dhiaselmi1/ordonnancement-bloc-operatoire-ag")
+
 para("Organisation du code (dossier src/) :", bold=True)
 code_struct = (
     "src/\n"
